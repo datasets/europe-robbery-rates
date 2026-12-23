@@ -1,0 +1,565 @@
+{
+  "name": "europe-robbery-rates",
+  "title": "Robbery Rates by Country in Europe",
+  "description": "Police in Estonia recorded about 100 robberies in 2024, down from about 900 in 2008, and the rate has fallen just as far in Lithuania. Number of robberies recorded by the police and rate per 100,000 people in 37 European countries since 2008.",
+  "keywords": [
+    "robbery rate by country",
+    "robbery statistics europe",
+    "robberies per 100,000 people",
+    "crime rates in europe",
+    "street crime europe",
+    "muggings by country",
+    "robbery rate estonia",
+    "robbery rate lithuania",
+    "robbery sweden statistics",
+    "eurostat crime statistics"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Eurostat data: reuse allowed if the source is credited. Eurostat applies CC BY 4.0 to its editorial content.",
+      "path": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Police-recorded offences by offence category (crim_off_cat)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table"
+    },
+    {
+      "title": "Eurostat, Crimes recorded by the police by offence category, 1993-2007 (crim_gen)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_gen/default/table"
+    },
+    {
+      "title": "Eurostat, Population on 1 January (demo_pjan), for the EU rate",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "robberies": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.02,
+          "minRows": 610
+        },
+        "robberies-1993-2007": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 420
+        },
+        "eu-total": {
+          "key": [
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 17
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "robberies",
+      "path": "data/robberies.csv",
+      "title": "Robberies recorded by the police, number and rate, by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's country code. Greece is EL, not GR."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "robberies",
+            "type": "integer",
+            "description": "Robberies recorded by the police during the year. For Italy, 2008 to 2013 also include bag-snatching."
+          },
+          {
+            "name": "robberies_per_100000",
+            "type": "number",
+            "description": "Robberies per 100,000 people living in the country. Calculated by Eurostat. Blank where Eurostat has no rate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "robberies-1993-2007",
+      "path": "data/robberies-1993-2007.csv",
+      "title": "Robberies recorded by the police by country, 1993 to 2007, on older definitions",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's country code. Greece is EL, not GR."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "robberies",
+            "type": "integer",
+            "description": "Robberies recorded by the police during the year. Eurostat says these figures use different definitions and cannot be compared directly with those from 2008. Serbia's, and Montenegro's for 2002 to 2004, are many times higher than later ones."
+          }
+        ]
+      }
+    },
+    {
+      "name": "eu-total",
+      "path": "data/eu-total.csv",
+      "title": "Robberies recorded by the police in the 27 EU countries together",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "robberies",
+            "type": "integer",
+            "description": "Sum of the 27 countries that are EU members today, in every year. Calculated by DataHub. Includes about 14,000 to 20,000 bag-snatchings a year in Italy until 2013."
+          },
+          {
+            "name": "robberies_per_100000",
+            "type": "number",
+            "description": "Robberies per 100,000 people living in those countries on 1 January. Calculated by DataHub."
+          },
+          {
+            "name": "carried_forward",
+            "type": "string",
+            "description": "Countries with no figure that year, for which the last available figure is used, as Eurostat does."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "baltic-fall",
+      "title": "Robbery is down 89% in Lithuania and Estonia since 2008",
+      "description": "Robberies recorded by the police per 100,000 people. In 2008 Lithuania's rate was well above Germany's, and Estonia's was twice Finland's.",
+      "resources": [
+        "robberies"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "right": 10,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Lithuania",
+                "Estonia",
+                "Latvia",
+                "Germany",
+                "Finland"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.robberies_per_100000) && datum.robberies_per_100000 !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.robberies_per_100000)",
+            "as": "rate"
+          },
+          {
+            "calculate": "toNumber(datum.robberies)",
+            "as": "number"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "nice": false,
+                  "zero": false,
+                  "padding": 0
+                },
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "tickMinStep": 1,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "rate",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 0,
+                  "nice": 5
+                },
+                "axis": {
+                  "title": "Robberies per 100,000 people",
+                  "format": "d",
+                  "tickCount": 6
+                }
+              },
+              "detail": {
+                "field": "country",
+                "type": "nominal"
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.country == 'Lithuania' || datum.country == 'Estonia'",
+                  "value": 3
+                },
+                "value": 1.8
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Lithuania' || datum.country == 'Estonia'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "rate",
+                  "type": "quantitative",
+                  "title": "Robberies per 100,000 people",
+                  "format": ".0f"
+                },
+                {
+                  "field": "number",
+                  "type": "quantitative",
+                  "title": "Robberies",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ],
+                "groupby": [
+                  "country"
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.last"
+              },
+              {
+                "calculate": "datum.country == 'Latvia' ? datum.rate + 5 : datum.country == 'Lithuania' ? datum.rate + 0.5 : datum.country == 'Estonia' ? datum.rate - 2.5 : datum.country == 'Germany' ? datum.rate + 1 : datum.rate - 1",
+                "as": "spot"
+              },
+              {
+                "calculate": "datum.country + ' ' + format(datum.rate, '.0f')",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 13
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "spot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Lithuania' || datum.country == 'Estonia'",
+                  "value": "#111827"
+                },
+                "value": "#6b7280"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "change-since-2019",
+      "title": "Robbery is up 66% in Norway and 41% in Finland since 2019, but down in 21 of 30 countries",
+      "description": "Change in robberies recorded by the police per 100,000 people, 2019 to 2024. Countries with fewer than 100 robberies in either year are left out, and so are those without a rate for both.",
+      "resources": [
+        "robberies"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 640,
+        "transform": [
+          {
+            "filter": "isValid(datum.robberies_per_100000) && datum.robberies_per_100000 !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.robberies_per_100000)",
+            "as": "rate"
+          },
+          {
+            "calculate": "toNumber(datum.robberies)",
+            "as": "number"
+          },
+          {
+            "filter": "datum.yr == 2019 || datum.yr == 2024"
+          },
+          {
+            "calculate": "datum.yr == 2019 ? datum.rate : null",
+            "as": "a"
+          },
+          {
+            "calculate": "datum.yr == 2024 ? datum.rate : null",
+            "as": "b"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "max",
+                "field": "a",
+                "as": "before"
+              },
+              {
+                "op": "max",
+                "field": "b",
+                "as": "after"
+              },
+              {
+                "op": "min",
+                "field": "number",
+                "as": "fewest"
+              },
+              {
+                "op": "count",
+                "as": "years"
+              }
+            ],
+            "groupby": [
+              "country"
+            ]
+          },
+          {
+            "filter": "datum.years == 2 && datum.fewest >= 100"
+          },
+          {
+            "calculate": "100 * (datum.after / datum.before - 1)",
+            "as": "change"
+          },
+          {
+            "calculate": "(datum.change > 0 ? '+' : '−') + format(abs(datum.change), '.0f') + '%'",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "sort": {
+              "field": "change",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 8,
+              "labelLimit": 200
+            }
+          },
+          "x": {
+            "field": "change",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                -60,
+                80
+              ],
+              "nice": false
+            },
+            "axis": {
+              "title": "Change in robberies per 100,000 people, 2019 to 2024 (%)",
+              "format": "d",
+              "tickCount": 7,
+              "orient": "bottom"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.change > 0",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "before",
+                  "type": "quantitative",
+                  "title": "Rate per 100,000 in 2019",
+                  "format": ".0f"
+                },
+                {
+                  "field": "after",
+                  "type": "quantitative",
+                  "title": "Rate per 100,000 in 2024",
+                  "format": ".0f"
+                },
+                {
+                  "field": "label",
+                  "type": "nominal",
+                  "title": "Change"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.change > 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 12
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "value": "#374151"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.change <= 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -4,
+              "fontSize": 12
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "value": "#374151"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Raw Eurostat files hold countries its reuse permission does not cover for commercial use
+archive/*.csv
+__pycache__/
+.DS_Store
