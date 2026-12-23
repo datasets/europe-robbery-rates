@@ -1,4 +1,4 @@
-Police in Estonia recorded about 100 robberies in 2024, down from about 900 in 2008. This dataset gives the number of robberies and the rate per 100,000 people in 37 European countries for each year since 2008. Robbery is taking something from a person by force or threat, while burglary is breaking into a building to steal and theft is stealing without force.
+Police in Estonia recorded about 100 robberies in 2024, down from about 900 in 2008. This dataset gives the number of robberies and the rate per 100,000 people in 37 European countries for most years since 2008. Robbery is taking something from a person by force or threat, while burglary is breaking into a building to steal and theft is stealing without force.
 
 ## What stands out
 
@@ -17,7 +17,7 @@ Police in Estonia recorded about 100 robberies in 2024, down from about 900 in 2
 
 - **Compare each country with its own past, not with its neighbours.** Laws, police recording and reporting habits differ. France, for example, leaves out robberies of shops and of vehicles, according to Eurostat.
 - **Italy's fall in 2014 is mostly a change in counting.** Until 2013 its figures include bag-snatching. Without it, [Italy's statistics office](https://esploradati.istat.it/databrowser/) shows a fall from 46,000 robberies in 2008 to 29,000 in 2024.
-- **Check other falls in 2014 too.** Eurostat began collecting the data jointly with the UN that year, and rates fell by a fifth or more in 12 countries. Norway's and Estonia's own statistics show the same falls.
+- **Check other falls in 2014 too.** Eurostat began collecting the data jointly with the UN that year, and rates fell by a fifth or more in 11 other countries. Norway's and Estonia's own statistics show the same falls.
 - **A few figures look wrong**: Montenegro in 2008 to 2010, Bosnia and Herzegovina in 2015 and Romania in 2014. Eurostat's file marks no breaks.
 - **Some rates use older population counts.** With today's, Portugal's for 2024 would be 84, not 88.
 - **The UK and Kosovo are left out.** Eurostat does not allow commercial reuse of data for countries outside the EU, EFTA and the official candidates.
